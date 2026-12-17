@@ -1,0 +1,48 @@
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW1
+!
+vlan 10
+ name admin
+!
+vlan 20
+ name users
+!
+vlan 30
+ name guests
+!
+interface FastEthernet0/1
+ description PC-ADMIN (VLAN 10)
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+!
+interface FastEthernet0/2
+ description PC-USERS (VLAN 20)
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+!
+interface FastEthernet0/3
+ description PC-GUESTS (VLAN 30)
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description 802.1Q Trunk to R1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+!
+line con 0
+line vty 0 4
+ login
+!
+end

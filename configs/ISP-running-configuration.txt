@@ -1,0 +1,28 @@
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname ISP
+!
+interface GigabitEthernet0/0
+ description Transit Link to Customer Edge (R1)
+ ip address 203.0.113.2 255.255.255.252
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Simulated Internet / WAN Server Segment
+ ip address 198.51.100.1 255.255.255.0
+ duplex auto
+ speed auto
+ no shutdown
+!
+ip route 10.10.0.0 255.255.0.0 203.0.113.1
+!
+line con 0
+line vty 0 4
+ login
+!
+end
